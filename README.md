@@ -27,7 +27,7 @@
 
 | 桌宠形态（透明置顶小窗 200×260） | 设置形态（标准窗口） |
 |:---:|:---:|
-| <img src="screenshots/pet.png" width="200" alt="桌宠形态" /> | <img src="screenshots/settings.png" width="480" alt="设置形态" /> |
+| <img src="screenshots/pet.png" width="240" alt="桌宠形态" /> | <img src="screenshots/settings.png" width="480" alt="设置形态" /> |
 
 ## ⬇️ 下载
 
