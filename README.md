@@ -31,7 +31,7 @@
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| Windows | `攒钟-<版本>-win-x64-portable.zip` | 免安装版：解压后双击 `攒钟.exe` 即可运行 |
+| Windows | `zanzhong-<版本>-win-x64-portable.zip` | 免安装版：解压后双击 `攒钟.exe` 即可运行 |
 | Windows | `攒钟-<版本>-setup.exe` | 安装包（NSIS）：可自定义安装目录，生成桌面/开始菜单快捷方式 |
 | Linux | `攒钟-<版本>.AppImage` | `chmod +x` 后直接运行 |
 | macOS | 源码自打包 | 见下方「从源码打包」，macOS 签名需在本机完成 |
