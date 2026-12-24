@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f7f0" />
+    <meta name="description" content="先设置时薪和目标，保存后让金币存钱罐桌宠安静陪你工作。" />
+    <title>攒钟｜金币存钱罐桌宠</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e7f0e4'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23f2c653' stroke='%23aa741d' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23fff1aa' stroke-width='2'/%3E%3Cpath d='M25 32h14M32 23v18' stroke='%239b6417' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+    <script src="desktop.js" defer></script>
+  </head>
+  <body data-status="idle" data-view="settings">
+    
+    <div class="desktop-chrome" id="desktopChrome" aria-hidden="true">
+      <span class="desktop-chrome-title">攒钟</span>
+      <span class="desktop-chrome-actions">
+        <button type="button" id="btnMinimize" title="最小化" aria-label="最小化窗口">—</button>
+        <button type="button" id="btnClose" title="关闭（隐藏到托盘）" aria-label="关闭窗口">×</button>
+      </span>
+    </div>
+    <div class="pet-hint" id="petHint" aria-hidden="true">拖动移动 · 双击打开设置 · 右键托盘图标切换</div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="攒钟桌宠计时器首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="#E7F0E4" />
+              <circle cx="24" cy="25" r="12" fill="#F2C653" stroke="#AA741D" stroke-width="1.8" />
+              <circle cx="24" cy="25" r="8.5" stroke="#FFF1AA" stroke-width="1.2" />
+              <path d="M19.5 25h9M24 19v12" stroke="#9B6417" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>攒钟</strong><small>轻轻攒，准时下班</small></span>
+        </a>
+        <div class="prototype-pill"><span class="prototype-dot"></span>桌面桌宠 · 置顶悬浮</div>
+      </header>
+
+      <section class="desk" aria-label="金币存钱罐桌宠计时器">
+        <section class="pet-side" aria-labelledby="pet-heading">
+          <div class="pet-side-top">
+            <span class="eyebrow">YOUR LITTLE WORKMATE</span>
+            <span class="today-stamp"><span class="stamp-dot"></span><span id="statusLabel">准备开工</span></span>
+          </div>
+
+            <div class="pet-stage" id="petStage" aria-label="透明玻璃金币罐桌宠；桌宠模式下按 Esc 或双击罐子返回设置，按空格暂停或继续">
+            <div class="sun-halo" aria-hidden="true"></div>
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <span class="orbit-coin coin-one" aria-hidden="true">¥</span>
+            <span class="orbit-coin coin-two" aria-hidden="true">¥</span>
+            <span class="orbit-coin coin-three" aria-hidden="true">¥</span>
+            <div class="pet-bubble" id="petMessage" aria-live="polite">设置时薪和目标，保存后金币罐就会在桌面陪你工作。</div>
+
+            <div class="jar-wrap" id="jarWrap" role="img" aria-label="透明玻璃罐，每枚金币代表一分钟的薪资">
+              <svg class="jar-svg" viewBox="0 0 300 330" aria-hidden="true">
+                <defs>
+                  <linearGradient id="glassTint" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff" stop-opacity=".48" />
+                    <stop offset=".48" stop-color="#fff" stop-opacity=".12" />
+                    <stop offset="1" stop-color="#d6e8d8" stop-opacity=".34" />
+                  </linearGradient>
+                  <linearGradient id="goldFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffe77e" stop-opacity=".82" />
+                    <stop offset=".42" stop-color="#ffd95d" stop-opacity=".73" />
+                    <stop offset="1" stop-color="#f0b83f" stop-opacity=".58" />
+                  </linearGradient>
+                  <linearGradient id="coinFace" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff2a8" />
+                    <stop offset=".5" stop-color="#f7c94f" />
+                    <stop offset="1" stop-color="#df9f2e" />
+                  </linearGradient>
+                  <filter id="coinGlow" x="-100%" y="-100%" width="300%" height="300%">
+                    <feGaussianBlur stdDeviation="1.15" result="blur" />
+                    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                  </filter>
+                  <clipPath id="jarInterior">
+                    <path d="M107 84h86v20c0 18 18 24 32 35 16 13 23 30 23 53v63c0 23-17 40-40 40H92c-23 0-40-17-40-40v-63c0-23 7-40 23-53 14-11 32-17 32-35V84Z" />
+                  </clipPath>
+                  <clipPath id="fillClip" clipPathUnits="userSpaceOnUse">
+                    <rect id="fillClipRect" x="48" y="294" width="204" height="0" />
+                  </clipPath>
+                </defs>
+
+                <ellipse cx="150" cy="308" rx="91" ry="11" fill="#60795f" opacity=".13" />
+                <g clip-path="url(#jarInterior)">
+                  <rect id="jarLiquid" x="48" y="294" width="204" height="0" fill="url(#goldFill)" />
+                  <g id="coinTokens" class="coin-tokens" filter="url(#coinGlow)"></g>
+                </g>
+
+                <path class="jar-glass" d="M107 84h86v20c0 18 18 24 32 35 16 13 23 30 23 53v63c0 23-17 40-40 40H92c-23 0-40-17-40-40v-63c0-23 7-40 23-53 14-11 32-17 32-35V84Z" />
+                <path class="jar-rim" d="M104 72h92c5 0 9 4 9 9v5c0 5-4 9-9 9h-92c-5 0-9-4-9-9v-5c0-5 4-9 9-9Z" />
+                <path class="jar-rim-highlight" d="M108 77h84" />
+                <path class="jar-shine" d="M72 165c-5 12-7 27-7 43v43c0 8 2 15 7 20" />
+                <path class="jar-shine short" d="M83 151c4-5 9-9 15-12" />
+                <path class="jar-side-glint" d="M222 162c5 12 7 27 7 42" />
+              </svg>
+              <span class="deposit-coin" id="depositCoin" aria-hidden="true"><span>¥</span></span>
+              <div class="jar-ground-glow" aria-hidden="true"></div>
+            </div>
+            <div class="pet-caption" aria-live="polite"><span class="caption-spark" aria-hidden="true">●</span><span><strong id="coinCount">0</strong>/<strong id="totalCoinCount">300</strong> 枚已入罐</span><span class="caption-divider">·</span><span id="nextCoinCountdown">开工后 01:00 落入</span></div>
+          </div>
+
+          <div class="time-card">
+            <div class="time-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 2.8h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div class="time-copy"><span>已工作时长</span><strong id="elapsedTime">00:00:00</strong></div>
+            <span class="time-card-note" id="timeNote">准备计时</span>
+          </div>
+        </section>
+
+        <section class="control-side" aria-labelledby="pet-heading">
+          <div class="control-heading">
+            <div>
+              <span class="eyebrow">A LITTLE AT A TIME</span>
+              <h1 id="pet-heading">设置你的金币罐桌宠</h1>
+            </div>
+            <span class="tiny-spark" aria-hidden="true">¥</span>
+          </div>
+
+          <div class="earnings-card">
+            <div class="earnings-top"><span>这一罐已攒下</span><span class="earnings-live"><i></i>实时累计</span></div>
+            <div class="amount-line"><strong id="earnedAmount">¥0.00</strong><span class="currency-note">CNY</span></div>
+              <div class="progress-meta"><span>金币罐进度</span><strong id="percentLabel">0%</strong></div>
+            <div class="progress-track" id="progressTrack" role="progressbar" aria-label="金币罐填充进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="progressFill"><span class="progress-glint"></span></div>
+            </div>
+            <div class="goal-line"><span>目标 <strong id="goalAmount">¥600.00</strong></span><span>还差 <strong id="remainingAmount">¥600.00</strong></span></div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat"><span class="mini-stat-icon coin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="M9 12h6M12 8.5v7"/></svg></span><span class="mini-stat-copy"><small>每分钟放入一枚金币</small><strong id="perMinuteAmount">¥2.00</strong></span></div>
+            <div class="mini-stat"><span class="mini-stat-icon target-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m10 10 5.1-5.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="mini-stat-copy"><small>预计装满还需</small><strong id="remainingTime">5小时</strong></span></div>
+          </div>
+
+          <div class="settings-block">
+            <div class="settings-title"><span>桌宠设置</span><span class="settings-hint" id="settingsHint">保存后收起设置</span></div>
+            <div class="fields-row">
+              <label class="field" for="hourlyRate">
+                <span class="field-label">我的时薪</span>
+                <span class="input-shell"><span class="input-prefix">¥</span><input id="hourlyRate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0.01" max="1000000" step="0.01" value="120" aria-describedby="rateError rateHelp" /><span class="input-suffix">/ 小时</span></span>
+                <small class="field-help" id="rateHelp">可填小数，如 85.5</small>
+                <small class="field-error" id="rateError" aria-live="polite"></small>
+              </label>
+              <label class="field" for="targetAmount">
+                <span class="field-label">这一罐目标</span>
+                <span class="input-shell"><span class="input-prefix">¥</span><input id="targetAmount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" min="0.01" max="1000000" step="0.01" value="600" aria-describedby="targetError targetHelp" /><span class="input-suffix">/ 罐</span></span>
+                <small class="field-help" id="targetHelp">可填小数，如 500.25</small>
+                <small class="field-error" id="targetError" aria-live="polite"></small>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="main-button" id="mainButton" type="button">
+              <svg id="mainButtonIcon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7.2 4.8 8 5.2-8 5.2V4.8Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/></svg>
+              <span id="mainButtonText">保存设置并显示桌宠</span>
+            </button>
+            <button class="reset-button" id="resetButton" type="button" aria-label="重置本次计时">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.4 7.2A6.2 6.2 0 1 1 4 11m.4-7v3.8H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              重置本罐
+            </button>
+          </div>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite">保存后设置页会收起，只留下金币罐；按 Esc 或双击罐子可返回设置。</p>
+        </section>
+      </section>
+
+      <footer class="footer-note"><span>设置完成后，只留下罐子和流动的金币。</span><span class="footer-version">攒钟 · 桌面桌宠</span></footer>
+    </main>
+  </body>
+</html>
