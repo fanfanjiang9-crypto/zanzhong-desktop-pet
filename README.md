@@ -21,6 +21,10 @@
 
 ## 🖼️ 预览
 
+金币一枚枚落入罐中（动图）：
+
+<p align="center"><img src="screenshots/demo.gif" width="320" alt="攒钟金币掉落演示" /></p>
+
 | 桌宠形态（透明置顶小窗 200×260） | 设置形态（标准窗口） |
 |:---:|:---:|
 | <img src="screenshots/pet.png" width="200" alt="桌宠形态" /> | <img src="screenshots/settings.png" width="480" alt="设置形态" /> |
